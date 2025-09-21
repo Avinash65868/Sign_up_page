@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>User Auth</title>
+  <style>
+    body { font-family: Arial; background: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
+    .form-container { background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.2); width: 300px; margin: 10px; }
+    input, button { width: 100%; padding: 10px; margin: 8px 0; }
+    button { background: #007BFF; border: none; color: white; cursor: pointer; }
+    button:hover { background: #0056b3; }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h2>Register</h2>
+    <input type="text" id="reg_username" placeholder="Username">
+    <input type="email" id="reg_email" placeholder="Email">
+    <input type="password" id="reg_password" placeholder="Password">
+    <button onclick="register()">Register</button>
+  </div>
+
+  <div class="form-container">
+    <h2>Login</h2>
+    <input type="text" id="login_username" placeholder="Username">
+    <input type="password" id="login_password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+
+  <div class="form-container">
+    <h2>Forgot Password</h2>
+    <input type="email" id="forgot_email" placeholder="Email">
+    <input type="password" id="forgot_newpassword" placeholder="New Password">
+    <button onclick="forgotPassword()">Reset</button>
+  </div>
+
+  <script>
+    const API_URL = "http://localhost:5000/api";
+    //To regster user
+    async function register() {
+      const res = await fetch(`${API_URL}/register`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("reg_username").value,
+          email: document.getElementById("reg_email").value,
+          password: document.getElementById("reg_password").value
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+    }
+
+    //To login into server
+    async function login() {
+      const res = await fetch(`${API_URL}/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          username: document.getElementById("login_username").value,
+          password: document.getElementById("login_password").value
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+      if (data.token) {
+        localStorage.setItem("token", data.token);
+      }
+    }
+
+    //Forgot password
+    async function forgotPassword() {
+      const res = await fetch(`${API_URL}/forgot-password`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          email: document.getElementById("forgot_email").value,
+          newPassword: document.getElementById("forgot_newpassword").value
+        })
+      });
+      const data = await res.json();
+      alert(data.message);
+    }
+  </script>
+</body>
+</html>
